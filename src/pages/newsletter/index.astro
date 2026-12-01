@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import NewsletterCard from "../../components/NewsletterCard.astro";
+
+const posts = (await getCollection("newsletter")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<SiteLayout
+  title="Newspage"
+  description="Read the latest Kongle news and updates."
+>
+  <section class="min-h-[calc(100vh-64px)] px-5 pt-14 pb-20 sm:pt-18">
+    <div class="text-center">
+      <p class="text-accent mb-0 text-xl leading-none">
+        (it means News &amp; updates in Norwegian)
+      </p>
+      <h1
+        class="text-[clamp(3rem,8vw,6rem)] leading-none tracking-wide uppercase"
+      >
+        Nyheter &amp; oppdateringer
+      </h1>
+      <button
+        id="signup-button"
+        class="border-accent bg-accent hover:border-paper hover:bg-paper mt-5 cursor-pointer rounded-md border-2 px-6 py-2 text-2xl text-black uppercase"
+        type="button"
+        aria-controls="signup-note">Sign up here!</button
+      >
+      <p
+        id="signup-note"
+        class="text-muted mx-auto mt-3 max-w-[460px]"
+        tabindex="-1"
+        hidden
+      >
+        Mailing list sign-ups are coming soon. You can read every update below.
+      </p>
+    </div>
+    <div class="mx-auto mt-9 grid max-w-[800px] gap-4">
+      {posts.map((post) => <NewsletterCard post={post} />)}
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  document.querySelector("#signup-button")?.addEventListener("click", () => {
+    const note = document.querySelector<HTMLElement>("#signup-note");
+    if (note) {
+      note.hidden = false;
+      note.focus();
+    }
+  });
+</script>

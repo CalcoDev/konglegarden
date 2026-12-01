@@ -1,0 +1,108 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import NewsletterCard from "../components/NewsletterCard.astro";
+import KongleLogo from "../components/KongleLogo.astro";
+
+const posts = (await getCollection("newsletter")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const link = (path: string) => `${base}${path}`;
+---
+
+<SiteLayout
+  animateHome
+  description="Kongle's website. Kongle means pinecone in Norwegian!"
+>
+  <section
+    id="game"
+    aria-labelledby="game-title"
+    class="relative grid min-h-screen place-items-center overflow-hidden bg-black px-[15vw] py-16 sm:px-[clamp(1rem,13vw,10rem)] sm:pb-20"
+  >
+    <div
+      data-intro-side="left"
+      class="pointer-events-none absolute top-0 -left-[18vw] sm:left-0"
+    >
+      <img
+        class="block h-screen w-auto max-w-none [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [image-rendering:pixelated] sm:h-[175vh] sm:[mask-image:linear-gradient(to_bottom,#000_42%,transparent_58%)]"
+        src={link("/assets/pine_needles_side.png")}
+        alt=""
+      />
+    </div>
+    <div
+      data-intro-side="right"
+      class="pointer-events-none absolute top-0 -right-[18vw] sm:right-0"
+    >
+      <img
+        class="block h-screen w-auto max-w-none scale-x-[-1] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [image-rendering:pixelated] sm:h-[175vh] sm:[mask-image:linear-gradient(to_bottom,#000_42%,transparent_58%)]"
+        src={link("/assets/pine_needles_side.png")}
+        alt=""
+      />
+    </div>
+    <div class="relative z-10 w-full max-w-[740px] text-center">
+      <KongleLogo />
+      <h1
+        data-intro-reveal
+        id="game-title"
+        class="text-paper relative z-20 mb-9 text-[clamp(2rem,4vw,3.2rem)] leading-[0.95] tracking-wider uppercase"
+      >
+        Not yet available<br />anywhere lol!
+      </h1>
+      <div
+        data-intro-reveal
+        class="border-nav-edge relative aspect-video w-full border-2 bg-black sm:border-4"
+      >
+        <iframe
+          class="absolute inset-0 h-full w-full border-0"
+          src="https://www.youtube-nocookie.com/embed/I0S5CyJoZpw"
+          title="Kongle video placeholder"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section
+    data-intro-reveal
+    id="news"
+    aria-labelledby="news-title"
+    class="px-6 py-16 text-center sm:py-20"
+  >
+    <div class="mx-auto max-w-[800px]">
+      <p class="text-accent mb-0 text-xl leading-none">
+        (it means News &amp; updates in Norwegian)
+      </p>
+      <h2
+        id="news-title"
+        class="text-[clamp(3rem,8vw,6rem)] leading-none tracking-wide uppercase"
+      >
+        Nyheter &amp; oppdateringer
+      </h2>
+      <div class="mt-8 grid gap-4">
+        {posts.slice(0, 3).map((post) => <NewsletterCard post={post} />)}
+      </div>
+      <a
+        class="border-accent text-accent hover:bg-accent mt-8 inline-block rounded-md border-2 px-6 py-2 text-2xl uppercase hover:text-black"
+        href={link("/newsletter/")}>More on newsletter archive</a
+      >
+    </div>
+  </section>
+
+  <footer data-intro-reveal class="relative">
+    <img
+      class="block h-auto w-full [image-rendering:pixelated]"
+      src={link("/assets/tree_bottom.png")}
+      alt=""
+    />
+    <p
+      class="text-paper absolute inset-x-0 bottom-3 z-10 text-center text-base whitespace-nowrap sm:bottom-6 sm:text-xl"
+    >
+      &copy; {new Date().getFullYear()} Kongle. All rights reserved.
+    </p>
+  </footer>
+</SiteLayout>
+
+<script src="../scripts/home-intro.ts"></script>

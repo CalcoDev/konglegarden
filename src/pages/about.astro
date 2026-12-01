@@ -1,0 +1,14 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Prose from "../components/Prose.astro";
+import AboutContent from "../content/about.mdx";
+---
+
+<SiteLayout
+  title="About"
+  description="About Kongle and answers to common questions."
+>
+  <div class="min-h-[calc(100vh-64px)] px-6 pt-20 pb-32">
+    <Prose><AboutContent /></Prose>
+  </div>
+</SiteLayout>

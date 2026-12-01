@@ -1,0 +1,83 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const image = (name: string) => `${base}/assets/logo_${name}.png`;
+const glowMask = `${base}/assets/glow_mask.png`;
+const glowMask2 = `${base}/assets/glow_mask_2.png`;
+const glowMask3 = `${base}/assets/glow_mask_3.png`;
+---
+
+<div
+  id="kongle-logo"
+  role="img"
+  aria-label="Kongle"
+  class="relative isolate mx-auto mb-7 grid aspect-[57/15] w-full max-w-[513px] grid-cols-[9fr_10fr_11fr_10fr_8fr_9fr] [image-rendering:pixelated]"
+>
+  <span
+    data-six-glow
+    aria-hidden="true"
+    data-mask-1={glowMask}
+    data-mask-2={glowMask2}
+    data-mask-3={glowMask3}
+    style={`--glow-mask: url('${glowMask}')`}><span></span></span
+  >
+  <span data-intro-letter class="relative z-10 min-w-0"
+    ><img
+      class="absolute inset-0 h-full w-full"
+      src={image("k")}
+      alt=""
+    /></span
+  >
+  <span data-intro-letter data-swap="o" class="relative z-10 min-w-0">
+    <span data-swap-clip class="absolute inset-x-0 overflow-hidden">
+      <img
+        data-base
+        class="absolute inset-x-0 w-full"
+        src={image("o")}
+        alt=""
+      />
+      <img
+        data-variant
+        class="absolute inset-x-0 w-full"
+        src={image("o_cone")}
+        alt=""
+      />
+    </span>
+  </span>
+  <span data-intro-letter class="relative z-10 min-w-0"
+    ><img
+      class="absolute inset-0 h-full w-full"
+      src={image("n")}
+      alt=""
+    /></span
+  >
+  <span data-intro-letter data-swap="g" class="relative z-10 min-w-0">
+    <span data-swap-clip class="absolute inset-x-0 z-10 overflow-hidden">
+      <img
+        data-base
+        class="absolute inset-x-0 w-full"
+        src={image("g")}
+        alt=""
+      />
+      <img
+        data-variant
+        class="absolute inset-x-0 w-full"
+        src={image("g_6")}
+        alt=""
+      />
+    </span>
+  </span>
+  <span data-intro-letter class="relative z-10 min-w-0"
+    ><img
+      class="absolute inset-0 h-full w-full"
+      src={image("l")}
+      alt=""
+    /></span
+  >
+  <span data-intro-letter class="relative z-10 min-w-0"
+    ><img
+      class="absolute inset-0 h-full w-full"
+      src={image("e")}
+      alt=""
+    /></span
+  >
+</div>

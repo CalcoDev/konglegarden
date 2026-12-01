@@ -1,0 +1,12 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+---
+
+<aside class="border-accent bg-card my-8 block border-2 px-6 py-5 [&_p]:mb-0">
+  {title && <strong class="text-accent mb-2 block">{title}</strong>}
+  <slot />
+</aside>

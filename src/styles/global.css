@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jersey 15", sans-serif;
+  --color-ink: #000;
+  --color-paper: #e7d5b3;
+  --color-muted: #d7b594;
+  --color-accent: #e8c170;
+  --color-nav: #25562e;
+  --color-nav-edge: #468232;
+  --color-card: #151d28;
+  --color-card-hover: #202e37;
+  --color-card-border: #202e37;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 220ms ease-in both page-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 280ms ease-out both page-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* The swap clip extends beyond the settled letter, so the final glyph stays crisp. */
+#kongle-logo {
+  --letter-buffer: clamp(5px, 2.5vw, 18px);
+}
+
+#kongle-logo [data-swap-clip] {
+  top: calc(-1 * var(--letter-buffer));
+  bottom: calc(-1 * var(--letter-buffer));
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--letter-buffer),
+    black calc(100% - var(--letter-buffer)),
+    transparent 100%
+  );
+}
+
+#kongle-logo [data-swap-clip] img {
+  top: var(--letter-buffer);
+  height: calc(100% - 2 * var(--letter-buffer));
+}
+
+/* Only the intro needs CSS beyond layout utilities: these are its initial states. */
+
+#kongle-logo [data-base] {
+  opacity: 0;
+}
+
+html[data-home-intro="pending"] #kongle-logo [data-base] {
+  opacity: 1;
+}
+
+html[data-home-intro="pending"] #kongle-logo [data-swap="o"] [data-variant] {
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+html[data-g-phase="base"] #kongle-logo [data-swap="g"] [data-base] {
+  opacity: 1;
+}
+
+html[data-g-phase="base"] #kongle-logo [data-swap="g"] [data-variant] {
+  opacity: 0;
+}
+
+#kongle-logo [data-six-glow] {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 61.4%;
+  width: 70%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 600ms ease;
+}
+
+#kongle-logo [data-six-glow] > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 38% 38%,
+    rgb(165 48 48 / 0.95) 0%,
+    rgb(165 48 48 / 0.75) 38%,
+    rgb(165 48 48 / 0.2) 72%,
+    transparent 100%
+  );
+  mask-image: var(--glow-mask);
+  mask-mode: alpha;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  filter: blur(6px);
+  animation: six-glow 7s linear infinite;
+}
+
+html[data-g-phase="base"] #kongle-logo [data-six-glow] {
+  opacity: 0;
+}
+
+html[data-g-phase="base"] #kongle-logo [data-six-glow] > span {
+  animation-play-state: paused;
+}
+
+@keyframes six-glow {
+  0% {
+    opacity: 0.5;
+    transform: rotate(0deg) scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: rotate(180deg) scale(1.12);
+  }
+  100% {
+    opacity: 0.5;
+    transform: rotate(360deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kongle-logo [data-six-glow] > span {
+    animation: none;
+  }
+}
+
+html[data-home-intro="pending"] #kongle-logo [data-intro-letter] {
+  opacity: 0;
+}
+
+html[data-home-intro="pending"] [data-intro-side] {
+  opacity: 0;
+}
+
+html[data-home-intro="pending"] [data-intro-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+html[data-home-intro="pending"] #site-header {
+  transform: translateY(-100%);
+}
